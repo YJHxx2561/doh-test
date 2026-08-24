@@ -6,7 +6,6 @@ import {
   DNS_RECORD_TYPES,
   fetchDoHQuery,
   getTypeLabel,
-  getStatusLabel,
   getStatusClass,
   type IQueryResult,
 } from '@/lib/doh';

@@ -2,6 +2,48 @@
 
 一个纯前端的 DNS-over-HTTPS (DoH) 查询工具，支持多种 DoH 服务器，提供 DNS 查询和测速功能。
 
+## 一键部署到 Cloudflare Pages
+
+将代码推送到 GitHub 仓库后，点击下方按钮一键部署：
+
+[![Deploy to Cloudflare Pages](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_USERNAME/YOUR_REPO)
+
+> ⚠️ **注意**：请将上方链接中的 `YOUR_USERNAME/YOUR_REPO` 替换为你的实际 GitHub 仓库地址。
+
+### 部署方式
+
+#### 方式一：一键部署（推荐）
+1. 将本项目推送到你的 GitHub 仓库
+2. 点击上方 **Deploy to Cloudflare Pages** 按钮
+3. 登录你的 Cloudflare 账号
+4. 选择仓库并确认部署配置：
+   - **Framework preset**: Vite
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+5. 点击 **Save and Deploy** 完成部署
+
+#### 方式二：使用 Wrangler CLI 手动部署
+```bash
+# 1. 安装 wrangler
+npm install -g wrangler
+
+# 2. 登录 Cloudflare
+wrangler login
+
+# 3. 构建项目
+npm run build
+
+# 4. 部署到 Cloudflare Pages
+wrangler pages deploy dist
+```
+
+#### 方式三：GitHub Actions 自动部署
+1. 在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中添加以下 Secrets：
+   - `CLOUDFLARE_API_TOKEN`：Cloudflare API Token（需包含 Pages 相关权限）
+   - `CLOUDFLARE_ACCOUNT_ID`：Cloudflare Account ID
+
+2. 推送代码到 `main` 或 `master` 分支，会自动触发 `.github/workflows/deploy-to-cloudflare-pages.yml` 工作流进行部署
+
 ## 功能特性
 
 - **DNS 查询**：支持 29 个预设 DoH 服务器，可同时查询多个服务器对比结果

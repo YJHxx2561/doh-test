@@ -1,0 +1,15 @@
+# Cloudflare Pages 项目配置
+# 参考文档: https://developers.cloudflare.com/pages/configuration/wrangler-configuration/
+
+name = "doh-query-tool"
+compatibility_date = "2024-01-01"
+
+# Pages 项目配置
+[vars]
+# 环境变量可以在这里定义，例如:
+# API_URL = "https://api.example.com"
+
+# 构建配置 (适用于 wrangler pages deploy 命令)
+[build]
+command = "npm run build"
+build_output_dir = "dist"

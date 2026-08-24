@@ -8,7 +8,6 @@ import {
   speedTierClass,
   speedTierBg,
   type SpeedTier,
-  type ISpeedTestResult,
   type ISpeedTestRecord,
 } from '@/lib/doh';
 
